@@ -31,10 +31,7 @@
                             <td class="actions">
                                 <a href="{{ route('students.show', $student) }}">View</a>
                                 <a href="{{ route('students.edit', $student) }}">Edit</a>
-                                <form action="{{ route('students.destroy', $student) }}" method="POST">
-                                    @csrf @method('DELETE')
-                                    <button class="link-button danger" onclick="return confirm('Delete this student?')">Delete</button>
-                                </form>
+                                <x-delete-form :action="route('students.destroy', $student)" message="Delete this student?" />
                             </td>
                         </tr>
                     @endforeach

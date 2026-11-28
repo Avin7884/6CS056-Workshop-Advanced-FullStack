@@ -1,7 +1,7 @@
 <div class="form-grid">
-    <label>Course name<input name="name" value="{{ old('name', $course->name ?? '') }}" required></label>
-    <label>Duration (weeks)<input type="number" min="1" name="duration" value="{{ old('duration', $course->duration ?? '') }}" required></label>
-    <label>Fee<input type="number" min="0" step="0.01" name="fee" value="{{ old('fee', $course->fee ?? '') }}" required></label>
+    <x-form-input name="name" label="Course name" :value="$course->name ?? ''" required />
+    <x-form-input name="duration" label="Duration (weeks)" type="number" min="1" :value="$course->duration ?? ''" required />
+    <x-form-input name="fee" label="Fee" type="number" min="0" step="0.01" :value="$course->fee ?? ''" required />
     <label>Difficulty<select name="difficulty" required><option value="">Select a level</option>@foreach (['Beginner', 'Intermediate', 'Advanced'] as $level)<option value="{{ $level }}" @selected(old('difficulty', $course->difficulty ?? '') === $level)>{{ $level }}</option>@endforeach</select></label>
-    <label class="full-width">Description<textarea name="description" rows="5" required>{{ old('description', $course->description ?? '') }}</textarea></label>
+    <x-form-textarea name="description" label="Description" rows="5" :value="$course->description ?? ''" required />
 </div>

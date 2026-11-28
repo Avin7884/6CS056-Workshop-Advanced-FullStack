@@ -1,7 +1,7 @@
 <div class="form-grid">
-    <label>Full name<input name="name" value="{{ old('name', $student->name ?? '') }}" required></label>
-    <label>Email address<input type="email" name="email" value="{{ old('email', $student->email ?? '') }}" required></label>
-    <label>Phone number<input name="phone" value="{{ old('phone', $student->phone ?? '') }}" required></label>
-    <label>Date of birth<input type="date" name="date_of_birth" value="{{ old('date_of_birth', isset($student) ? $student->date_of_birth->format('Y-m-d') : '') }}" required></label>
-    <label class="full-width">Address<input name="address" value="{{ old('address', $student->address ?? '') }}" required></label>
+    <x-form-input name="name" label="Full name" :value="$student->name ?? ''" required />
+    <x-form-input name="email" label="Email address" type="email" :value="$student->email ?? ''" required />
+    <x-form-input name="phone" label="Phone number" :value="$student->phone ?? ''" required />
+    <x-form-input name="date_of_birth" label="Date of birth" type="date" :value="isset($student) ? $student->date_of_birth->format('Y-m-d') : ''" required />
+    <x-form-input wrapper-class="full-width" name="address" label="Address" :value="$student->address ?? ''" required />
 </div>

@@ -7,7 +7,7 @@
     @else
         <div class="table-wrap"><table><thead><tr><th>Course</th><th>Duration</th><th>Fee</th><th>Level</th><th>Actions</th></tr></thead><tbody>
             @foreach ($courses as $course)
-                <tr><td><strong>{{ $course->name }}</strong></td><td>{{ $course->duration }} weeks</td><td>Rs. {{ number_format($course->fee, 2) }}</td><td><span class="badge">{{ $course->difficulty }}</span></td><td class="actions"><a href="{{ route('courses.show', $course) }}">View</a><a href="{{ route('courses.edit', $course) }}">Edit</a><form action="{{ route('courses.destroy', $course) }}" method="POST">@csrf @method('DELETE')<button class="link-button danger" onclick="return confirm('Delete this course?')">Delete</button></form></td></tr>
+                <tr><td><strong>{{ $course->name }}</strong></td><td>{{ $course->duration }} weeks</td><td>Rs. {{ number_format($course->fee, 2) }}</td><td><span class="badge">{{ $course->difficulty }}</span></td><td class="actions"><a href="{{ route('courses.show', $course) }}">View</a><a href="{{ route('courses.edit', $course) }}">Edit</a><x-delete-form :action="route('courses.destroy', $course)" message="Delete this course?" /></td></tr>
             @endforeach
         </tbody></table></div>
     @endif
