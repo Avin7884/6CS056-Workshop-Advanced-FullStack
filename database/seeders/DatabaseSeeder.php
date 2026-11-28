@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         foreach ([
+            ['name' => 'AAvin Maharjan', 'email' => 'aavin.maharjan@example.com', 'phone' => '9851234567', 'address' => 'Kirtipur, Nepal', 'date_of_birth' => '2003-06-15'],
             ['name' => 'Aarav Shrestha', 'email' => 'aarav.shrestha@example.com', 'phone' => '9841234567', 'address' => 'Lalitpur, Nepal', 'date_of_birth' => '2003-04-18'],
             ['name' => 'Saanvi Karki', 'email' => 'saanvi.karki@example.com', 'phone' => '9812345678', 'address' => 'Kathmandu, Nepal', 'date_of_birth' => '2004-09-02'],
             ['name' => 'Prabin Gurung', 'email' => 'prabin.gurung@example.com', 'phone' => '9860123456', 'address' => 'Pokhara, Nepal', 'date_of_birth' => '2002-12-11'],
