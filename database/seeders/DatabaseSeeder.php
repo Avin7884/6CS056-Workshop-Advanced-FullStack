@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call([AdminSeeder::class]);
+
         User::updateOrCreate(['email' => 'test@example.com'], [
             'name' => 'Test User',
             'password' => bcrypt('password'),

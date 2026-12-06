@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -11,7 +12,9 @@ class StudentCourseCrudTest extends TestCase
 
     public function test_student_can_be_created_and_displayed(): void
     {
-        $response = $this->post(route('students.store'), [
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post(route('students.store'), [
             'name' => 'Aarav Shrestha',
             'email' => 'aarav@example.test',
             'phone' => '9800000000',
@@ -21,12 +24,14 @@ class StudentCourseCrudTest extends TestCase
 
         $response->assertRedirect(route('students.index'));
         $this->assertDatabaseHas('students', ['email' => 'aarav@example.test']);
-        $this->get(route('students.index'))->assertOk()->assertSee('Aarav Shrestha');
+        $this->actingAs($user)->get(route('students.index'))->assertOk()->assertSee('Aarav Shrestha');
     }
 
     public function test_course_can_be_created_and_displayed(): void
     {
-        $response = $this->post(route('courses.store'), [
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post(route('courses.store'), [
             'name' => 'Web Development',
             'description' => 'A practical web development course.',
             'duration' => 12,
@@ -36,6 +41,6 @@ class StudentCourseCrudTest extends TestCase
 
         $response->assertRedirect(route('courses.index'));
         $this->assertDatabaseHas('courses', ['name' => 'Web Development']);
-        $this->get(route('courses.index'))->assertOk()->assertSee('Web Development');
+        $this->actingAs($user)->get(route('courses.index'))->assertOk()->assertSee('Web Development');
     }
 }
