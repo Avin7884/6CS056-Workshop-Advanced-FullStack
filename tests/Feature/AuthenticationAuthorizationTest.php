@@ -41,7 +41,12 @@ class AuthenticationAuthorizationTest extends TestCase
         $this->assertAuthenticatedAs($user);
         $this->get(route('courses.index'))->assertOk();
 
-        $this->post(route('logout'))->assertRedirect(route('login'));
+        $this->followingRedirects()
+            ->post(route('logout'))
+            ->assertOk()
+            ->assertSee('You have been logged out successfully.')
+            ->assertSee('Register')
+            ->assertSee('Login');
         $this->assertGuest();
         $this->get(route('courses.index'))->assertRedirect(route('login'));
 
