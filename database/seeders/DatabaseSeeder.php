@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Course;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -19,7 +18,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([AdminSeeder::class]);
 
-        User::updateOrCreate(['email' => 'test@example.com'], [
+        $testUser = User::updateOrCreate(['email' => 'test@example.com'], [
             'name' => 'Test User',
             'password' => bcrypt('password'),
         ]);
@@ -34,12 +33,21 @@ class DatabaseSeeder extends Seeder
             Student::updateOrCreate(['email' => $student['email']], $student);
         }
 
+        foreach (range(1, 12) as $number) {
+            Student::updateOrCreate(['email' => "demo{$number}@example.com"], [
+                'name' => "Demo Student {$number}",
+                'phone' => "981000{$number}",
+                'address' => 'Kathmandu, Nepal',
+                'date_of_birth' => '2003-01-01',
+            ]);
+        }
+
         foreach ([
             ['name' => 'Web Development Fundamentals', 'description' => 'Build responsive websites with HTML, CSS, and Laravel basics.', 'duration' => 12, 'fee' => 18000, 'difficulty' => 'Beginner'],
             ['name' => 'Laravel Application Development', 'description' => 'Create practical database-driven web applications with Laravel.', 'duration' => 10, 'fee' => 24000, 'difficulty' => 'Intermediate'],
             ['name' => 'Advanced PHP and APIs', 'description' => 'Design secure REST APIs and maintainable PHP application architecture.', 'duration' => 8, 'fee' => 28000, 'difficulty' => 'Advanced'],
         ] as $course) {
-            Course::updateOrCreate(['name' => $course['name']], $course);
+            $testUser->courses()->updateOrCreate(['name' => $course['name']], $course);
         }
     }
 }

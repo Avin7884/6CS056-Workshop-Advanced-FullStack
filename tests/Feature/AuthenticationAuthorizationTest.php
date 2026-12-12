@@ -89,6 +89,21 @@ class AuthenticationAuthorizationTest extends TestCase
         $this->assertDatabaseHas('courses', ['name' => 'Owned course', 'user_id' => $user->id]);
     }
 
+    public function test_course_search_is_scoped_for_users_and_global_for_admins(): void
+    {
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $admin = User::factory()->create(['role' => 'admin']);
+        $owner->courses()->create($this->courseData('Laravel for owners'));
+        $other->courses()->create($this->courseData('Laravel for others'));
+
+        $this->actingAs($owner)->getJson(route('courses.search', ['search' => 'Laravel']))
+            ->assertOk()->assertJsonCount(1)->assertJsonPath('0.name', 'Laravel for owners');
+
+        $this->actingAs($admin)->getJson(route('courses.search', ['search' => 'Laravel']))
+            ->assertOk()->assertJsonCount(2);
+    }
+
     /**
      * @return array<string, int|string>
      */

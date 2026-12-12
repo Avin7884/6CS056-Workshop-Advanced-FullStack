@@ -24,7 +24,8 @@ class StudentCourseCrudTest extends TestCase
 
         $response->assertRedirect(route('students.index'));
         $this->assertDatabaseHas('students', ['email' => 'aarav@example.test']);
-        $this->actingAs($user)->get(route('students.index'))->assertOk()->assertSee('Aarav Shrestha');
+        $this->actingAs($user)->get(route('students.index'))->assertOk()->assertSee('student-table-body');
+        $this->actingAs($user)->getJson(route('students.data'))->assertOk()->assertJsonPath('students.0.email', 'aarav@example.test');
     }
 
     public function test_course_can_be_created_and_displayed(): void

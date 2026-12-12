@@ -19,6 +19,19 @@ class CourseController extends Controller
         return view('courses.index', compact('courses'));
     }
 
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $courses = $request->user()->role === 'admin'
+            ? Course::query()
+            : $request->user()->courses();
+
+        return response()->json(
+            $courses->when($search !== '', fn ($query) => $query->where('name', 'like', "%{$search}%"))->latest()->get()
+        );
+    }
+
     public function create(): View
     {
         return view('courses.create');
