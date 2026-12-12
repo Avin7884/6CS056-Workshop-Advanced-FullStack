@@ -3,7 +3,7 @@
 @section('content')
     <div class="page-heading"><div><p class="eyebrow">Student management</p><h1>Students</h1><p class="muted">Keep your training institute's student records organised.</p></div><a class="button" href="{{ route('students.create') }}">Add student</a></div>
     <div class="search-field"><label for="student-search">Search students</label><input type="search" id="student-search" placeholder="Search students..."></div>
-    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="student-table-body"><tr><td colspan="4">Loading students...</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="student-table-body"></tbody></table></div>
     <div id="student-pagination" class="pagination"><button type="button" id="student-previous" disabled>Previous</button><span id="student-page">Page 1</span><button type="button" id="student-next" disabled>Next</button></div>
 @endsection
 @push('scripts')
