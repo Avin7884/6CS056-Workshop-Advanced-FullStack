@@ -35,7 +35,15 @@ In another terminal, run `php artisan serve`, then open the address it prints. C
 
 Run `npm run build` and `php artisan test`. The completed run passed 11 tests and 62 assertions. In a browser, check the login and registration pages and, after signing in, the course and student lists, forms and detail pages at mobile, tablet and desktop widths. Try form validation, search, pagination and horizontal table scrolling.
 
-The workshop also asks for a report with screenshots. Capture screenshots at those viewport widths after checking the pages and include them with your submission.
+## Screenshots
+
+These screenshots show the built application at desktop and tablet widths:
+
+![Desktop login page](screenshots/workshop6/desktop-login.png)
+
+![Tablet registration page](screenshots/workshop6/tablet-register.png)
+
+These images document the appearance of the authentication pages; they do not demonstrate form submissions or the authenticated pages. A mobile screenshot and checks of the course and student pages are still needed for the workshop's full responsive report.
 
 ## Git helper
 
