@@ -31,6 +31,9 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Get the courses owned by the user.
+     */
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class);

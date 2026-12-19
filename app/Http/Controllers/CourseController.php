@@ -3,87 +3,102 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\View\View;
+use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request)
     {
-        $courses = $request->user()->role === 'admin'
-            ? Course::latest()->get()
-            : $request->user()->courses()->latest()->get();
-
-        return view('courses.index', compact('courses'));
+        return view('course.list', [
+            'courses' => $request->user()->role === 'admin'
+                ? Course::latest()->get()
+                : $request->user()->courses()->latest()->get(),
+        ]);
     }
 
     public function search(Request $request)
     {
-        $search = trim((string) $request->query('search', ''));
+        $search = $request->query('search', '');
 
-        $courses = $request->user()->role === 'admin'
+        // Normal users only search their own courses; admins search all of them.
+        $query = $request->user()->role === 'admin'
             ? Course::query()
             : $request->user()->courses();
 
-        return response()->json(
-            $courses->when($search !== '', fn ($query) => $query->where('name', 'like', "%{$search}%"))->latest()->get()
-        );
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        return response()->json($query->latest()->get());
     }
 
-    public function create(): View
+    public function create()
     {
-        return view('courses.create');
+        return view('course.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
-        $request->user()->courses()->create($this->validated($request));
+        $validated = $request->validate($this->rules());
 
-        return to_route('courses.index')->with('success', 'Course added successfully.');
+        $course = $request->user()->courses()->create($validated);
+
+        return redirect()
+            ->route('courses.index')
+            ->with('success', "Course {$course->name} created successfully!");
     }
 
-    public function show(Course $course): View
-    {
-        Gate::authorize('manage-course', $course);
-
-        return view('courses.show', compact('course'));
-    }
-
-    public function edit(Course $course): View
-    {
-        Gate::authorize('manage-course', $course);
-
-        return view('courses.edit', compact('course'));
-    }
-
-    public function update(Request $request, Course $course): RedirectResponse
+    public function show(Course $course)
     {
         Gate::authorize('manage-course', $course);
 
-        $course->update($this->validated($request));
-
-        return to_route('courses.index')->with('success', 'Course updated successfully.');
+        return view('course.detail', [
+            'course' => $course,
+        ]);
     }
 
-    public function destroy(Course $course): RedirectResponse
+    public function edit(Course $course)
+    {
+        Gate::authorize('manage-course', $course);
+
+        return view('course.edit', [
+            'course' => $course,
+        ]);
+    }
+
+    public function update(Request $request, Course $course)
+    {
+        Gate::authorize('manage-course', $course);
+
+        $course->update($request->validate($this->rules()));
+
+        return redirect()
+            ->route('courses.show', $course)
+            ->with('success', 'Course updated successfully!');
+    }
+
+    public function destroy(Course $course)
     {
         Gate::authorize('manage-course', $course);
 
         $course->delete();
 
-        return to_route('courses.index')->with('success', 'Course deleted successfully.');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully!');
     }
 
-    private function validated(Request $request): array
+    private function rules(): array
     {
-        return $request->validate([
-            'name' => ['required', 'string', 'max:150'],
-            'description' => ['required', 'string', 'max:2000'],
-            'duration' => ['required', 'integer', 'min:1', 'max:520'],
-            'fee' => ['required', 'numeric', 'min:0'],
-            'difficulty' => ['required', 'in:Beginner,Intermediate,Advanced'],
-        ]);
+        return [
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string|max:255',
+            'duration' => 'required|integer|min:1',
+            'fee' => 'required|numeric|min:0',
+            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+            'is_active' => 'boolean',
+        ];
     }
 }

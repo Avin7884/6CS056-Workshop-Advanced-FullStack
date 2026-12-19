@@ -1,7 +1,7 @@
-@props(['action', 'message' => 'Delete this record?'])
+@props(['action'])
 
-<form action="{{ $action }}" method="POST">
+<form action="{{ $action }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this record?')">
     @csrf
     @method('DELETE')
-    <button class="cursor-pointer font-medium text-red-700 hover:text-red-900 hover:underline" onclick="return confirm('{{ $message }}')">Delete</button>
+    <button type="submit" class="cursor-pointer rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">Delete</button>
 </form>

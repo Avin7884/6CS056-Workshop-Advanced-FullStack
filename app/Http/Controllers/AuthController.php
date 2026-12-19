@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
 
 class AuthController extends Controller
 {
@@ -18,19 +18,19 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
         ]);
 
         if (! Auth::attempt($credentials)) {
             return back()
-                ->withErrors(['email' => 'The provided credentials do not match our records.'])
+                ->withErrors(['email' => 'The provided credentials are incorrect.'])
                 ->onlyInput('email');
         }
 
         $request->session()->regenerate();
 
-        return to_route('courses.index');
+        return redirect()->route('courses.index');
     }
 
     public function showRegister(): View
@@ -42,16 +42,22 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', 'min:8'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $user = User::create($validated);
+        // Only the validated fields are taken from the request. The role is never
+        // read from input and falls back to the database default ('user').
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+        ]);
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return to_route('courses.index');
+        return redirect()->route('courses.index');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -61,6 +67,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return to_route('login')->with('success', 'You have been logged out successfully.');
+        return redirect('/');
     }
 }
